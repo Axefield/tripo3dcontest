@@ -8,7 +8,7 @@
 - Clarified that API spending must be individually authorized and the templates do not establish eligibility.
 - Added repository ignore rules for local entry files and common sensitive artifacts.
 
-Rules snapshot remains December 24, 2026; full signed-in Studio portal fields and review dates remain unverified. The H3.5 Creator Challenge is a separate event outside this playbook's scope.
+The repository is licensed under MIT. Rules snapshot remains December 24, 2026; full signed-in Studio portal fields and review dates remain unverified. The H3.5 Creator Challenge is a separate event outside this playbook's scope.
 
 ## 2026-12-24 — Initial public version
 

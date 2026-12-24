@@ -33,4 +33,4 @@ Before proposing a change, confirm:
 - no secrets, personal paths, private project code or false proof are included;
 - no unrelated files are modified.
 
-Update [CHANGELOG.md](CHANGELOG.md) for meaningful playbook changes. The maintainers may review and accept or decline changes. No new licensing terms are implied by this guide.
+Update [CHANGELOG.md](CHANGELOG.md) for meaningful playbook changes. The maintainers may review and accept or decline changes. See the repository [MIT License](LICENSE).

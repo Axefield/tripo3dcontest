@@ -142,4 +142,4 @@ The agent should give a per-task checkpoint: goal, changed files, measured evide
 
 Please report outdated rule interpretations or proposed improvements with official sources. See [CONTRIBUTING.md](CONTRIBUTING.md). For contest questions, use Tripo's [official event page](https://studio.tripo3d.ai/event/gamejam-2027), its [rules and FAQ](https://itch.io/jam/tripo-game-jam-chapter-zero), and [community](https://itch.io/jam/tripo-game-jam-chapter-zero/community).
 
-This independent repository is publicly viewable; no explicit license has been selected at this time.
+## License
