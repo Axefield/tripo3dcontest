@@ -1,12 +1,45 @@
-# Tripothon Chapter Zero · Agent Playbook
+# Tripothon S1.5: Chapter Zero — Contest Agent Playbook
 
-**An engine-agnostic kit for planning, building, testing and submitting a Tripothon S1.5: Chapter Zero entry with AI coding agents.**
+**A free, MIT-licensed toolkit built specifically for the Tripo AI Tripothon S1.5: Chapter Zero Game Jam (January 2027).** It translates this particular competition's rules and deliverables into actionable prompts, specialized agent skills, production milestones, and submission templates.
 
-[Official event](https://studio.tripo3d.ai/event/gamejam-2027) · [Organizer rules](https://itch.io/jam/tripo-game-jam-chapter-zero) · [Master playbook](MASTER.md) · [Submission templates](templates/README.md)
+**[Register & submit on Tripo Studio](https://studio.tripo3d.ai/event/gamejam-2027)** · **[Read the organizer's rules on itch.io](https://itch.io/jam/tripo-game-jam-chapter-zero)** · [Master playbook](MASTER.md) · [Submission templates](templates/README.md)
 
-Made for solo developers and teams using any game engine, programming language, or agent framework. This is an independent, unofficial community resource, not a Tripo product or an organizer-approved rules interpretation. It covers **Chapter Zero**, not the separate H3.5 Creator Challenge.
+## What is Tripothon Chapter Zero?
 
-> **Rules snapshot: December 24, 2026.** Contest times, eligibility, portal fields and judging requirements can change. Always verify them with Tripo. Registration alone does not establish eligibility.
+Tripo AI's Chapter Zero game jam challenges developers to create a short, compelling playable game or opening level using Tripo's AI-powered 3D tools. The aim is to demonstrate an experience players want to continue, rather than ship an entire finished commercial game.
+
+- **Entry format:** solo or teams of 2–5; a new jam game or entirely new standalone level within an existing project, with prior work disclosed.
+- **Experience:** organizers recommend approximately 3–5 minutes of playable content, with a 15-minute maximum.
+- **Tracks:** Action & Adventure, Puzzle & Strategy, Casual & Simulation, and Story & Immersion.
+- **Tripo requirement:** use Tripo Studio or its API in the actual project and document genuine usage. Other engines, tools and legitimately sourced assets are allowed.
+- **Deliverables:** a playable build, real gameplay video, separate future-chapter trailer, development-post links, Tripo usage proof and game information.
+
+The competition advertises cash awards, including a $10,000 global champion prize, and opportunities for further publishing and GDC showcase consideration; selection is not guaranteed.
+
+| Event milestone | Published date and time |
+|---|---|
+| Submission opens | December 31, 2026, 16:00 UTC (January 1, 2027, UTC+8) |
+| Submission closes | January 31, 2027, 15:59:59 UTC |
+| Awards announced | March 15, 2027 |
+| Assigned peer-review window | To be confirmed by the organizers |
+
+## Official contest links
+
+| Link | What to use it for |
+|---|---|
+| **[Tripo Studio: Chapter Zero event](https://studio.tripo3d.ai/event/gamejam-2027)** | Register, check official event details, and submit your final entry. |
+| **[Tripothon S1.5 on itch.io](https://itch.io/jam/tripo-game-jam-chapter-zero)** | Public organizer rules, FAQ, tracks, prizes, and supplemental game jam participation. |
+| **[Itch.io jam community](https://itch.io/jam/tripo-game-jam-chapter-zero/community)** | Participant discussion and project updates. |
+
+**Tripo Studio is the authoritative submission destination.** An itch.io upload alone does not complete the official contest entry.
+
+## Why this repository exists
+
+The playbook is designed to help any Chapter Zero participant use an AI development agent as a structured collaborator. Rather than simply asking an agent to make a game, give it the competition-specific requirements and a defined role: eligibility, game design, implementation, Tripo asset integration, QA, devlog evidence, media preparation, release packaging, or assigned peer-review support.
+
+It is deliberately independent of any specific game, engine, genre, programming language, or agent product. The documentation requires no installation, API key or paid credits. It helps participants make contest-compliant decisions while preserving existing systems, using their own authorized assets, and retaining verifiable evidence throughout development.
+
+> **Unofficial community resource.** This repository is not affiliated with or endorsed by Tripo AI. It was created specifically for Tripothon S1.5: Chapter Zero, not the separate H3.5 Creator Challenge. The rules snapshot is dated December 24, 2026. Verify current rules, eligibility, upload limits and review obligations on the official organizer pages before entering.
 
 ## Quick start (under five minutes)
 
