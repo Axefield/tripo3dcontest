@@ -1,170 +1,145 @@
-# Tripothon Chapter Zero — Agent Playbook
+# Tripothon Chapter Zero · Agent Playbook
 
-A reusable set of system prompts, workflows and contest-specific skills for **Tripothon S1.5: Chapter Zero**. It helps developers and coding agents make an eligible, playable entry and prepare submission evidence, no matter which game, genre, engine or development stack they use.
+**An engine-agnostic kit for planning, building, testing and submitting a Tripothon S1.5: Chapter Zero entry with AI coding agents.**
 
-This is not a game template or an engine. It is a contest operations layer that can be used with an existing project or a new one. It does not modify your game, install plugins, generate models, spend credits or publish anything by itself.
+[Official event](https://studio.tripo3d.ai/event/gamejam-2027) · [Organizer rules](https://itch.io/jam/tripo-game-jam-chapter-zero) · [Master playbook](MASTER.md) · [Submission templates](templates/README.md)
 
-## Start here
+Made for solo developers and teams using any game engine, programming language, or agent framework. This is an independent, unofficial community resource, not a Tripo product or an organizer-approved rules interpretation. It covers **Chapter Zero**, not the separate H3.5 Creator Challenge.
 
-1. Read [MASTER.md](MASTER.md), especially the official requirements (Section 1), schedule (Section 2), master system prompt (Section 3), and role prompts (Section 4).
-2. Give your development agent the master prompt and the role it needs for the current task. The agent can also read [AGENTS.md](AGENTS.md), which directs it to the appropriate skill.
-3. Tell the agent which project to work on, its current state, whether you are using a new game or a new standalone level, and any restrictions on time, spending and publishing.
-4. Work through the stages below. Require a runnable build and real evidence at each milestone, then prepare the official submission packet.
+> **Rules snapshot: December 24, 2026.** Contest times, eligibility, portal fields and judging requirements can change. Always verify them with Tripo. Registration alone does not establish eligibility.
 
-> **Important:** The organizer's rules take precedence over this playbook. Check [the official Tripo Studio event](https://studio.tripo3d.ai/event/gamejam-2027) and [organizer's itch.io rules and FAQ](https://itch.io/jam/tripo-game-jam-chapter-zero) before beginning the jam and before submitting. This playbook's requirements snapshot is dated December 24, 2026.
+## Quick start (under five minutes)
 
-## How to use it with coding agents
+1. Clone or download this repository. In a terminal:
 
-### Option A — Open this folder in your agent
+   ```sh
+   git clone https://github.com/Axefield/tripo3dcontest.git
+   cd tripo3dcontest
+   ```
 
-From PowerShell:
+   No dependencies, API keys, plugin installation or credits are required to use the documentation. The kit is a collection of Markdown prompts, skills and copyable templates.
 
-```powershell
-Set-Location (Join-Path $HOME 'tripo3dcontest')
-Get-ChildItem -Name
-```
+2. Read [MASTER.md](MASTER.md). Its requirements and main system prompt are the shared reference. [AGENTS.md](AGENTS.md) directs agents to the individual roles and skills.
 
-Open this folder as a working directory in your agent's interface. Start with this prompt:
+3. Make a **private working copy** of [templates/](templates/README.md) in your game project or another local workspace. Record your actual starting point, current build, track, available assets and authorized generation budget. Do not put your unpublished entry, credentials, private screenshots or evidence into this public repository.
 
-```text
-Read README.md, MASTER.md and AGENTS.md in this folder. Act as
-the contest coordinator. Review the current official requirements,
-ask for missing project-specific details only when necessary,
-and create a prioritized Chapter Zero plan. Use the relevant skills
-as needed. Do not modify a game until I have identified the project.
-Do not spend credits or submit/publish anything without authorization.
-```
+4. Start your agent with the following prompt. Replace the two placeholders with your actual local directories.
 
-### Option B — Work directly inside your game project
+   ```text
+   My game project: <project-directory>
+   Contest playbook: <playbook-directory>
 
-Keep the contest folder separate from your codebase. Open the actual game project in your coding agent and provide this instruction:
+   Read the project's existing instructions and the playbook's
+   MASTER.md and AGENTS.md. Apply the master system prompt and
+   select only the role and skills relevant to the current phase.
 
-```text
-Use <absolute-path-to-tripo3dcontest>\MASTER.md and AGENTS.md as
-the contest reference. Read the actual project's instructions and
-inspect its existing architecture and current build first.
-Select the relevant contest role and skills; work within the
-project rather than duplicating or replacing its existing systems.
-Record new jam work, pre-existing content and evidence separately.
-```
+   First verify current official requirements, inspect the actual
+   project without changing it, and create a checklist of baseline,
+   new standalone jam work, Tripo usage proof, build and submission.
 
-Replace the project-specific details in the following examples with your real project and current goal:
+   Confirm missing facts with me. Preserve working systems. Do not
+   spend credits, publish or submit anything without my approval.
+   For each step report actual evidence, blockers and next action.
+   ```
 
-- **Design:** "Use the Creative Director role (P02) and tripothon-experience. Define one complete opening experience that fits the rules."
-- **Assets:** "Use the Tripo Asset Lead role (P04) and tripothon-assets. Inventory my existing models, validate imports, and prepare actual usage evidence. Budget: zero new paid credits."
-- **Implementation:** "Use the Technical Lead role (P03). Implement the approved standalone level inside the named project, preserving the existing architecture and reporting test results."
-- **Testing:** "Use the QA Reviewer role (P06), create a clean candidate and test its complete playable loop. Give me reproducible blockers."
-- **Release:** "Use the Release Manager role (P09). Prepare a complete, validated submission packet. Stop before submitting it."
+5. Choose one playable loop, produce a clean candidate, then assemble and test the official entry packet. See the timeline below and [acceptance gates](MASTER.md#7-final-gono-go-gate).
 
-### Option C — Use only the prompts or a skill
+### Using this kit with different agents
 
-For any agent that cannot read local files, paste the master prompt from Section 3 of MASTER.md, then paste the relevant role prompt from Section 4 and the selected SKILL.md body. Provide actual project paths and requirements separately as needed.
+- **Coding agent with filesystem access:** open your game project and direct the agent to the playbook's absolute directory. Its existing repository instructions still apply. No need to copy over your own AGENTS.md.
+- **Agent with no filesystem access:** paste the master prompt from Section 3 of MASTER.md, one role prompt from Section 4, and the relevant SKILL.md contents. Give it your actual project constraints.
+- **Native skill system:** the eight skill folders contain portable SKILL.md definitions. They are not automatically installed globally. Follow your agent's documented skill installation procedure if you want native discovery; explicit reading works without installation.
 
-The eight skills in this folder are portable Markdown skill definitions with their own frontmatter. They can be read explicitly even if your agent does not automatically discover this directory. To install them into an agent's native skill system, follow that agent's documented installation workflow; this package intentionally does not change your global configuration. Do not simply concatenate all eight skill files into every task. Load only the ones that apply.
+Do not indiscriminately load every role and skill for every task. A solo developer can perform multiple roles with one agent; a team may distribute responsibilities.
 
-## What each file does
+## What's inside?
 
-```text
-tripo3dcontest/
-  README.md                  This getting-started guide
-  MASTER.md                  Rules, master prompt, roles, schedule, templates
-  AGENTS.md                  Agent routing instructions
-  skills/
-    tripothon-compliance/    SKILL.md
-    tripothon-experience/    SKILL.md
-    tripothon-assets/        SKILL.md
-    tripothon-qa/            SKILL.md
-    tripothon-evidence/      SKILL.md
-    tripothon-media/         SKILL.md
-    tripothon-package/       SKILL.md
-    tripothon-peer-review/   SKILL.md
-```
-
-### Agent roles
-
-These are responsibilities, not ten agents that must all run simultaneously. A solo developer can reuse one agent and switch roles; a team can assign different people or agents where it helps.
-
-| Prompt | Responsibility | Output |
-|---|---|---|
-| P01 | Rules and eligibility | Requirements ledger and eligibility blockers |
-| P02 | Creative direction | Core loop, beat sheet, scope and track |
-| P03 | Technical implementation | Working candidate and verified tests |
-| P04 | Tripo assets and provenance | Imported assets, proof and provenance ledger |
-| P05 | UX and onboarding | Clear first-player experience and usability findings |
-| P06 | QA and performance | Independent playtest, defects and acceptance evidence |
-| P07 | Devlog and evidence | Baseline, original development posts and disclosures |
-| P08 | Video and presentation | Gameplay video, separate future trailer, cover/info |
-| P09 | Release and submission | Clean tested archive and complete entry packet |
-| P10 | Peer review and results | Honest assigned-review checklist and results tracking |
-
-### Reusable skills
-
-| Skill | Use it when |
+| File / folder | Use |
 |---|---|
-| [tripothon-compliance](skills/tripothon-compliance/SKILL.md) | Checking rules, eligibility, track, deadlines or final compliance |
-| [tripothon-experience](skills/tripothon-experience/SKILL.md) | Designing the core gameplay loop, onboarding or a standalone level |
-| [tripothon-assets](skills/tripothon-assets/SKILL.md) | Selecting, importing, optimizing and documenting actual Tripo assets |
-| [tripothon-qa](skills/tripothon-qa/SKILL.md) | Verifying a clean build, player experience, performance or regression |
-| [tripothon-evidence](skills/tripothon-evidence/SKILL.md) | Recording baseline, changes, original devlog links and disclosure |
-| [tripothon-media](skills/tripothon-media/SKILL.md) | Preparing actual gameplay video, separate future trailer and cover |
-| [tripothon-package](skills/tripothon-package/SKILL.md) | Building and verifying the official entry packet |
-| [tripothon-peer-review](skills/tripothon-peer-review/SKILL.md) | Checking assigned peer-review duties and official results |
+| [MASTER.md](MASTER.md) | Rules snapshot, timeline, master prompt, ten specialist role prompts, evidence schema, final go/no-go gate |
+| [AGENTS.md](AGENTS.md) | Agent routing and common safeguards |
+| [skills/](skills/) | Eight focused, separately invokable workflows |
+| [templates/](templates/README.md) | Editable requirement ledger, entry information, baseline, asset provenance, playtest, media, devlog and receipt |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to report corrections and propose evidence-based improvements |
+| [CHANGELOG.md](CHANGELOG.md) | Significant playbook and rules snapshot changes |
 
-## Recommended production sequence
+## Pick a role
 
-| Phase | Target | Completion gate |
+| Prompt | Responsibility | Deliverable |
 |---|---|---|
-| Pre-jam preparation | Dec 24–30 | Existing assets inventoried, baseline dated, concept and intended track planned. |
-| Opening / core loop | Dec 31–Jan 7 | A new runnable complete experience with a clear start, interaction, objective, ending and restart. |
-| Content and polish | Jan 8–14 | Core content integrated; scope frozen; UX and asset performance checks. |
-| Verification / media | Jan 15–21 | Clean build tested, actual gameplay recorded, distinct future trailer ready. |
-| First entry | Jan 22–25 | Evidence, disclosures, cover, metadata and all required files verified; entrant submits through Studio. |
-| Revisions | Jan 26–28 | Fix acceptance issues and verify updated candidate. |
-| Buffer | Jan 29–30 | Final confirmation and critical fixes only. |
-| Official deadline | Jan 31, 10:59:59 a.m. Eastern | Confirm the authoritative submission was received. |
-| Post-jam | Review window TBD; results Mar 15 | Complete assigned reviews honestly and monitor announced results. |
+| P01 | Rules & eligibility | Verified requirements and compliance blockers |
+| P02 | Creative direction | Track, playable loop, beat sheet and scope |
+| P03 | Technical implementation | Incremental working build and test evidence |
+| P04 | Tripo asset & provenance lead | Genuine Tripo assets, import checks and proof |
+| P05 | UX & onboarding | Clear first-player journey and readability |
+| P06 | QA & performance | Independent clean-build verification |
+| P07 | Devlog & evidence | Source-backed devlog and reuse disclosures |
+| P08 | Video & presentation | Gameplay recording, distinct future trailer and cover |
+| P09 | Release & submission | Validated playable archive and entry packet |
+| P10 | Peer review & results | Assigned review requirements and result verification |
 
-The work dates are recommendations, not organizer-mandated intermediate deadlines. Official submission begins Dec 31 at 11:00 a.m. Eastern (Jan 1 in UTC+8).
+Role prompts are in [MASTER.md §4](MASTER.md#4-specialized-system-prompts). Example requests:
+- "Use P02 and tripothon-experience to design a complete short game loop."
+- "Use P04 and tripothon-assets to inventory actual existing Tripo generations; budget zero new paid credits."
+- "Use P06 to independently test the candidate from a clean extraction directory."
+- "Use P09 to prepare the final packet. Stop for authorization before submission."
 
-## Every project should answer these questions
+## Skills
 
-- What can the player actually do, and what makes the opening worth continuing?
-- Which single primary contest track matches that loop?
-- Is the entry a new game for the jam or an entirely new standalone level in an existing project?
-- What is pre-existing, what is genuinely new jam work, and how do we prove it?
-- What Tripo assets or features are used in the actual playable build? What proof exists?
-- Can a judge extract the archive and play the complete experience without developer instructions?
-- Are all submitted assets, music, footage and third-party materials authorized and disclosed?
-- Are the official entry requirements complete, with no false claims or unverified links?
+| Skill | Load when |
+|---|---|
+| [tripothon-compliance](skills/tripothon-compliance/SKILL.md) | Checking rules, eligibility, deadline, single primary track and final compliance |
+| [tripothon-experience](skills/tripothon-experience/SKILL.md) | Designing the core loop, pacing, onboarding and new standalone level |
+| [tripothon-assets](skills/tripothon-assets/SKILL.md) | Selecting, importing, optimizing and documenting Tripo assets |
+| [tripothon-qa](skills/tripothon-qa/SKILL.md) | Testing clean distribution builds, UX, accessibility and performance |
+| [tripothon-evidence](skills/tripothon-evidence/SKILL.md) | Recording baseline, new work, real Tripo usage, AI/reuse, original devlog links |
+| [tripothon-media](skills/tripothon-media/SKILL.md) | Preparing gameplay video, separate future trailer and cover/metadata |
+| [tripothon-package](skills/tripothon-package/SKILL.md) | Making and validating web or desktop ZIP and entry packet |
+| [tripothon-peer-review](skills/tripothon-peer-review/SKILL.md) | Verifying assigned review obligations and official results |
 
-Prefer the recommended 3–5 minute loop. A complete run must not exceed 15 minutes. The contest does not require a full-length game.
+## Production sequence
 
-## What the final packet contains
+These are **recommended** milestones, not organizer-mandated intermediate dates.
 
-Use the templates and go/no-go gate in MASTER.md Sections 6–7. The organizer's current requirements control the real upload fields.
+| Phase | Eastern dates | Exit condition |
+|---|---|---|
+| Prepare | Dec 24–30 | Baseline documented, asset inventory and test plan prepared |
+| Core loop | Dec 31–Jan 7 | New game or standalone jam level playable start to finish |
+| Polish | Jan 8–14 | Improve readability, feedback and performance; freeze scope |
+| Verify | Jan 15–21 | Clean playable ZIP tested; gameplay capture and separate trailer ready |
+| First submission | Jan 22–25 | All required fields, sources and files checked; authorized entry submitted |
+| Revise | Jan 26–28 | Evidence-backed fixes and final update if needed |
+| Buffer | Jan 29–30 | Critical fixes or confirmation only |
+| Deadline | Jan 31, 10:59:59 a.m. ET | Confirm Tripo Studio received selected version |
+| Post-jam | Review window not yet verified; awards Mar 15 | Complete assigned reviews and check official results |
 
-- Playable HTML/Web ZIP (preferred) or supported Windows/macOS ZIP with accessible download link and instructions.
-- Actual gameplay footage, publicly viewable and within the 100 MB limit.
-- Separate 30–90 second Beyond Chapter Zero trailer, clearly distinguishing current gameplay from future concepts.
-- Game title, cover, single track, concept description, mechanic and intended players.
-- Original social devlog links showing stages and meaningful iteration.
-- Genuine Tripo use evidence, asset provenance, AI/third-party disclosures and existing-vs-jam contribution.
-- QA log and exact final build version; archive hashes are recommended internally.
-- Optional roadmap or publishing plan.
-- Official submission receipt, once actually received.
+The published submission window begins **Dec 31 at 11 a.m. Eastern** (Jan 1 in UTC+8) and closes **Jan 31 at 15:59:59 UTC**. Organizers recommend roughly 3–5 minutes of playable content; maximum 15 minutes.
 
-**Do not submit a finished older game as new.** Use a new entry or new standalone level, and disclose prior frameworks/assets honestly. The Studio entry is the official submission; itch.io is supplemental. Keep a record of the portal's current upload limits, rules and reviewer deadlines instead of guessing them.
+## Final submission at a glance
 
-## Reporting and safeguards
+Use [the requirement ledger](templates/compliance.csv) and [entry packet templates](templates/README.md), then verify official portal fields. This is a preflight list, not a substitute for Tripo's rules.
 
-Give each agent task a concrete objective, permitted files, target outcome, evidence and exit gate. Request brief checkpoints with changed paths, test results, verified progress, blockers and next action. Require missing rules, proof or license information to be marked unverified.
+- New jam game or entirely new standalone level; honest baseline and reused-work declaration.
+- One primary track and actual solo/team/captain details.
+- Runnable HTML/Web ZIP preferred, or qualifying Windows/macOS ZIP plus download link, launch instructions and system requirements.
+- Actual gameplay video for public viewing (no more than 100 MB).
+- **Separate** 30–90 second future-chapter trailer, clearly distinguishing present gameplay from future concepts.
+- Title, cover, concept, core mechanics and target players.
+- Original social devlog links with real development stages and iterations.
+- Authentic Tripo Studio or API usage evidence; AI, third-party and pre-existing work disclosed.
+- Optional roadmap.
+- Accurate official receipt after authorized submission; assigned peer reviews later.
 
-The current default is no additional paid Tripo generation. Use existing assets, locally optimize them, and document the contribution. Any new paid API call requires explicit budget approval. Never expose API keys in evidence, logs, or the ZIP. Do not invent links, task IDs, review scores or submission receipts. The entrant remains in control of publishing, submitting, spending, organizer outreach and assigned peer reviews.
+**Submit through Tripo Studio.** Itch.io is a supplemental channel. Do not label an old completed game as new or pretend a generated model is used if it does not enter the playable build. If the exact eligibility of an older prototype or pre-jam Tripo asset is unclear, record the ambiguity instead of guessing.
 
-## Official resources
+## Budget, privacy and release discipline
 
-- [Tripo Studio — official event and submission](https://studio.tripo3d.ai/event/gamejam-2027)
-- [Tripothon S1.5 — organizer rules and FAQ](https://itch.io/jam/tripo-game-jam-chapter-zero)
-- [Itch.io community](https://itch.io/jam/tripo-game-jam-chapter-zero/community)
+The documentation itself is free to run and uses no Tripo credits. Set your own authorized generation budget; start with existing assets where permitted and obtain permission before billable calls. Do not expose API secrets, private files or unrelated personal information in proof. Use a private project workspace and make only intentional public posts.
 
-For future contest revisions, update the dated requirements in MASTER.md first, then update only affected skills and this guide if the workflow changes.
+The agent should give a per-task checkpoint: goal, changed files, measured evidence, status, blockers and next action. A source-only inspection is not a successful game build. No publishing, actual entry, review submission or organizer outreach without the entrant's approval.
+
+## Participate and keep it accurate
+
+Please report outdated rule interpretations or proposed improvements with official sources. See [CONTRIBUTING.md](CONTRIBUTING.md). For contest questions, use Tripo's [official event page](https://studio.tripo3d.ai/event/gamejam-2027), its [rules and FAQ](https://itch.io/jam/tripo-game-jam-chapter-zero), and [community](https://itch.io/jam/tripo-game-jam-chapter-zero/community).
+
+This independent repository is publicly viewable; no explicit license has been selected at this time.

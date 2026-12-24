@@ -1,0 +1,21 @@
+# Keep actual game submissions and local evidence out of this public playbook.
+# Copy the templates into a separate private project rather than committing real data here.
+/entry/
+/private/
+/local-entry/
+/evidence/
+/builds/
+/captures/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.zip
+*.mp4
+*.mov
+*.webm
+.DS_Store
+Thumbs.db

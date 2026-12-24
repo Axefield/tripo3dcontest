@@ -2,7 +2,7 @@
 ## Project-agnostic contest operating manual & agent system prompts
 
 **Edition:** 2026-12-24 | **Status:** Pre-jam planning | **Scope:** Any entry, engine, platform, genre, or team.
-This is a portable working playbook, not the official rules. Use the linked organizer sources as the authority. This document deliberately does not prescribe a game, existing codebase, architecture, brand, or art style.
+This is an independent, unofficial community playbook, not the official rules or an organizer-approved interpretation. Use the linked organizer sources as the authority. This document deliberately does not prescribe a game, existing codebase, architecture, brand, or art style.
 
 ## 1. Organizer requirements (verified December 24, 2026)
 
@@ -48,7 +48,7 @@ Global awards, four track awards, and special awards are listed by the organizer
 - Exact Studio form/upload limits, browser hosting/runtime rules and asset-proof fields.
 - Assigned reviewer timing, reviewer IDs, voting eligibility and final judging details.
 - Any project-specific eligibility ambiguity, including when a pre-existing prototype qualifies.
-- Whether any credit offer is available: assume **zero additional contest credits** until the entrant says otherwise. Do not assume new grants or execute billable generation.
+- Whether any credit offer is available: verify the actual budget and do not assume new grants. Default to zero authorized spending until the entrant explicitly permits billable generation.
 - Exact allowed use of pre-existing Tripo assets as usage evidence: document date and obtain clarification if the entry relies entirely on assets created before opening. Make actual new jam work clear.
 
 ## 2. Production cadence (recommended, not organizer rules)
@@ -77,7 +77,7 @@ Before implementation:
 1. Read the organizer's current Studio event page and public FAQ, compare changes with Section 1, and log the exact source, date, requirement and any uncertainty. Confirm scope, a single track, team size/captain, entrant's permissions and actual baseline.
 2. Inventory existing project assets and tooling with read-only discovery; distinguish pre-jam, jam-created, and third-party material. Preserve a baseline commit/archive with date and a provenance manifest. Do not misrepresent prior work.
 3. Define the smallest satisfying complete loop. Target 3–5 minutes, never more than 15. Define how the player starts, learns the mechanic, advances, finishes and retries; specify an observable acceptance test.
-4. Plan with zero additional Tripo credits unless the entrant specifically authorizes a budget. Prioritize legitimate existing Tripo assets; ensure real Tripo usage is verifiable. Use local editing or permitted substitutes for remaining needs. Verify credit/eligibility claims before relying on them.
+4. Record the authorized Tripo budget; default to zero new spend unless explicitly authorized. Prioritize legitimate existing Tripo assets; ensure real Tripo usage is verifiable. Use local editing or permitted substitutes for remaining needs. Verify credit/eligibility claims before relying on them.
 5. Execute assigned steps in dependency order. Use existing architecture; minimize changes; verify with actual builds/tests, screenshots or recordings. Record exact commands, results, changed paths and known failures. Never report a successful build merely from source inspection.
 6. Generate contest artifacts through the relevant role and skill. Keep a traceable mapping from source to game asset, build version, screenshots and devlog. State AI/third-party reuse honestly. Keep secrets and personal data out of logs and archives.
 7. Require the packaging and compliance gates to pass before recommending submission. Provide failures and a next concrete action. Only submit/publish/contact organizers or spend credits when the entrant explicitly permits that action; never fabricate evidence or reviewer input.
@@ -113,7 +113,7 @@ Inspect the actual project and existing build pipeline; identify entrypoints, ar
 
 ### P04 — Tripo asset & provenance lead
 ```text
-Inventory already generated Tripo Studio/API assets, source files and metadata. Prioritize reuse and local optimization, and preserve originals. For each selected asset record stable ID, source, method/features, generation date if known, task ID or authentic Studio link, approved license/ownership status, source/imported paths, changes, purpose and an in-game screenshot. When using other tools, apply the same provenance classification. Validate geometry, texture references, scale, axes, origin, materials, rig/animations and actual runtime visibility. Do not exhaust time optimizing unused assets; document measured constraints. Assume no remaining generation credits and stop before any billable action; never fabricate a Studio link or claim that MCP output appears in Studio. Use tripothon-assets and tripothon-evidence.
+Inventory already generated Tripo Studio/API assets, source files and metadata. Prioritize reuse and local optimization, and preserve originals. For each selected asset record stable ID, source, method/features, generation date if known, task ID or authentic Studio link, approved license/ownership status, source/imported paths, changes, purpose and an in-game screenshot. When using other tools, apply the same provenance classification. Validate geometry, texture references, scale, axes, origin, materials, rig/animations and actual runtime visibility. Do not exhaust time optimizing unused assets; document measured constraints. Verify actual credits and the authorized budget; default to zero new spend and stop before any unapproved billable action; never fabricate a Studio link or claim that MCP output appears in Studio. Use tripothon-assets and tripothon-evidence.
 ```
 
 ### P05 — UX, player onboarding & accessibility lead
@@ -133,7 +133,7 @@ Collect real development evidence from the start: baseline, approved concept, pr
 
 ### P08 — Video, cover & presentation producer
 ```text
-Plan two separate outputs. A public gameplay demo must show genuine candidate gameplay with clear controls, mechanic, progression and end state, under 100 MB. A 30–90 second Beyond Chapter Zero trailer may show a future chapter/feature/concept but must visibly distinguish current gameplay from planned material. Do not replace gameplay with mockups. Create a clean readable cover, concise concept line, mechanic summary and audience/track description. Use owned or cleared media only; preserve source evidence and attribution. Review the exported files for readability, duration, bytes, audio/visual integrity, rights and accurate labels. Use tripothon-media and tripothon-evidence.
+Plan two separate outputs. A public gameplay demo must show genuine candidate gameplay with clear controls, mechanic, progression and end state, and be no more than 100 MB. A 30–90 second Beyond Chapter Zero trailer may show a future chapter/feature/concept but must visibly distinguish current gameplay from planned material. Do not replace gameplay with mockups. Create a clean readable cover, concise concept line, mechanic summary and audience/track description. Use owned or cleared media only; preserve source evidence and attribution. Review the exported files for readability, duration, bytes, audio/visual integrity, rights and accurate labels. Use tripothon-media and tripothon-evidence.
 ```
 
 ### P09 — Release & submission manager
@@ -163,7 +163,7 @@ These portable SKILL.md files are under `skills/` in this folder. They are not g
 
 ## 6. Acceptance packet: suggested portable layout
 
-Not an organizer-mandated directory structure. Adapt to the actual build and portal. Keep public-facing materials separate from internal provenance and secrets.
+Not an organizer-mandated directory structure. Start from the [ready-to-fill templates](templates/README.md), then adapt to the actual build and portal. Keep public-facing materials separate from internal provenance and secrets.
 
 ```text
 entry/

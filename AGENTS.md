@@ -12,4 +12,4 @@ Load these skill files when the task matches:
 - Clean archive launch test and authoritative entry packet: skills/tripothon-package/SKILL.md
 - Assigned peer reviews and official results: skills/tripothon-peer-review/SKILL.md
 
-Read current project instructions only when an actual project is named. Preserve functioning systems. Default to no additional paid Tripo usage. All publication, submission, spending and organizer outreach require explicit authorization. Do not assume this package has been installed globally.
+Read current project instructions only when an actual project is named. Preserve functioning systems. Default to zero authorized new Tripo spending until the entrant explicitly authorizes a budget. Use private copies of [submission templates](templates/README.md) to track actual evidence and progress. All publication, submission, spending and organizer outreach require explicit authorization. Do not assume this package has been installed globally.

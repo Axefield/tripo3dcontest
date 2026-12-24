@@ -1,0 +1,8 @@
+test_id,build_hash,platform,environment,steps,expected,actual,result,severity,evidence_path,tested_utc
+T01,,,,Launch from clean extraction or browser profile,Shipped instructions work,,UNVERIFIED,,,
+T02,,,,Start and learn objective and input,Player can begin without developer help,,UNVERIFIED,,,
+T03,,,,Complete the intended loop,Playable gameplay reaches clear ending,,UNVERIFIED,,,
+T04,,,,Measure complete play duration,No more than 15 minutes,,UNVERIFIED,,,
+T05,,,,Failure and retry or restart,Core experience recovers reliably,,UNVERIFIED,,,
+T06,,,,Observe actual assets and runtime errors,No missing assets or critical errors,,UNVERIFIED,,,
+T07,,,,Representative supported device and resolution,Readable UI and stable runtime,,UNVERIFIED,,,
